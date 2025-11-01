@@ -1,0 +1,29 @@
+﻿<Window x:Class="Board.Views.ContectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="ContectWindow" Height="573.6" Width="1271.67">
+
+    <Grid>
+        
+        <DockPanel HorizontalAlignment="Left" Height="544" LastChildFill="False" VerticalAlignment="Top" Width="1266" Margin="0,0,-0.4,0">
+
+            <StackPanel DockPanel.Dock="Top" Height="77" VerticalAlignment="Top" RenderTransformOrigin="0.212,0.541" Background="#FFD6D4FF" Margin="1,0,-0.4,0">
+                <Button x:Name="MyInfo" Content="내 정보" HorizontalAlignment="Left" VerticalAlignment="Top" Width="76" Margin="1045,33,0,0" Height="28" Command="{Binding ChangeViewCommand}" CommandParameter="MyInfo" Background="{x:Null}" BorderBrush="Black"/>
+                <Button x:Name="LogoutButton" Content="로그아웃" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="1154,-29,0,0" Height="28" Command="{Binding LogOutCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type Window}}}" Background="{x:Null}" BorderBrush="Black"/>
+                <TextBlock HorizontalAlignment="Left" TextWrapping="Wrap" Text="{Binding User.Name}" VerticalAlignment="Top" Margin="1100,-50,0,0"/>
+            </StackPanel>
+            
+            <StackPanel x:Name="Side" DockPanel.Dock="Left" Margin="0,0.2,629.2,0" Width="107" Background="#FFFFFFB6">
+                <Button x:Name="MemberMagerButton" Content="회원관리" Height="34.2" VerticalAlignment="Top" Width="75" Margin="0,10,0,0" Command="{Binding ChangeViewCommand}" CommandParameter="Member" BorderBrush="{x:Null}" Background="{x:Null}"/>
+                <Button x:Name="BoardButton" Content="게시판" Height="34.2" VerticalAlignment="Top" Width="75" Margin="0,10,0,0" Command="{Binding ChangeViewCommand}" CommandParameter="MainBoard" Background="{x:Null}" BorderBrush="{x:Null}"/>
+            </StackPanel>
+            
+            <ContentControl  x:Name="MainContent" Content="{Binding CurrentView}" Margin="-630,0.2,0,0" Width="1159"  />
+        
+        </DockPanel>
+
+    </Grid>
+</Window>

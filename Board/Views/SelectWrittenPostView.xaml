@@ -1,0 +1,48 @@
+﻿<UserControl x:Class="Board.Views.SelectWrittenPostView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Board.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="1159">
+    <Grid>
+        
+        <Label Content="글제목" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="302,19,0,0"/>
+        <TextBox x:Name="TitleText" Text="{Binding SelectedWrittenPost.Title, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="23" TextWrapping="Wrap" VerticalAlignment="Top" Width="243" Margin="380,22,0,0"/>
+        
+        <Label Content="작성자" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="678,22,0,0"/>
+        <TextBlock Text="{Binding SelectedWrittenPost.Name, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" TextWrapping="Wrap" VerticalAlignment="Top" Margin="780,22,0,0"/>
+        
+        <Label Content="작성일자 " HorizontalAlignment="Left" VerticalAlignment="Top" Margin="678,59,0,0"/>
+        <TextBlock Text="{Binding SelectedWrittenPost.WriteDate, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" TextWrapping="Wrap" VerticalAlignment="Top" Margin="780,59,0,0"/>
+        
+        <TextBox x:Name="ContentText" Text="{Binding SelectedWrittenPost.Content, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="113" TextWrapping="Wrap" VerticalAlignment="Top" Width="438" Margin="302,101,0,0"/>
+        
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="302,230,419.2,82.6" >
+            <ItemsControl x:Name="ImagesList"  ItemsSource="{Binding ImageList}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderThickness="1" BorderBrush="Gray" Padding="5" Margin="5">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Width="50" Height="50" Source="{Binding Thumbnail, FallbackValue={x:Null}}" Stretch="Uniform" MouseLeftButtonDown="Image_MouseLeftButtonDown"/>
+                                <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding FileName}" Width="200" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        <Image x:Name="BigImage" HorizontalAlignment="Left" Height="184" VerticalAlignment="Top" Width="174" Margin="785,101,0,0"/>
+        
+        <Button Content="뒤로" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="752,383,0,0" Command="{Binding BackCommand}" Background="{x:Null}"/>
+    </Grid>
+</UserControl>

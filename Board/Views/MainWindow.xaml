@@ -1,0 +1,23 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Board"
+        xmlns:Properties="clr-namespace:Board.Properties" xmlns:ViewModel="clr-namespace:Board.ViewModels" x:Class="Board.Views.MainWindow"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="904.4">
+ 
+    <Grid>
+        
+        <Label Content="아이디" HorizontalAlignment="Left" Margin="237,123,0,0" VerticalAlignment="Top" Height="45" Width="80" FontSize="24"/>
+        <TextBox x:Name="IdTextBox" HorizontalAlignment="Left" Height="41" TextWrapping="Wrap" VerticalAlignment="Top" Width="203" Margin="382,123,0,0" FontSize="24" />
+        
+        <Label Content="비밀번호" HorizontalAlignment="Left" Margin="219,203,0,0" VerticalAlignment="Top" Height="45" Width="114" FontSize="24"/>
+        <PasswordBox x:Name="PassWordTextBox" HorizontalAlignment="Left" Height="41" VerticalAlignment="Top" Width="203" Margin="382,203,0,0" FontSize="24" />
+        
+        <Button Content="로그인" HorizontalAlignment="Left" VerticalAlignment="Top" Width="115" Margin="299,287,0,0" Height="41" Background="{x:Null}" Click="Button_Click"/>
+        <Button Content="회원가입" HorizontalAlignment="Left" VerticalAlignment="Top" Width="115" Margin="522,287,0,0" Height="41" Command="{Binding JoinCommand}"  CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=Window}}" Background="{x:Null}"/>
+
+    </Grid>
+</Window>

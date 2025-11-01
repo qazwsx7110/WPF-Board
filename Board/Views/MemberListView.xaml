@@ -1,0 +1,157 @@
+﻿<UserControl x:Class="Board.Views.MemberListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Board"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" Width="1159">
+    <Grid>
+
+        <Grid Margin="10,13,715.2,31.6">
+
+            <Label Content="검색어" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="30,37,0,0"/>
+            <ComboBox x:Name="SearchOrder" SelectedValue="{Binding MemberBoardViewModel.SearchOrder, Mode=TwoWay}" SelectedValuePath="Tag" HorizontalAlignment="Left" VerticalAlignment="Top" Width="91" Margin="108,41,0,0">
+                <ComboBoxItem Content="아이디"  Tag="id" IsSelected="True"/>
+                <ComboBoxItem Content="이름" Tag="name"  />
+                <ComboBoxItem Content="이메일" Tag="email"  />
+            </ComboBox>
+            <TextBox x:Name="SearchMean" Text="{Binding MemberBoardViewModel.SearchMean, Mode=TwoWay}" HorizontalAlignment="Left" Height="23" TextWrapping="Wrap" VerticalAlignment="Top" Width="116" Margin="204,41,0,0"/>
+            <Button x:Name="SearchButton" Content="검색" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="339,41,0,0" Command="{Binding MemberBoardViewModel.SearchCommand}" BorderBrush="#FF707070" Background="{x:Null}"/>
+
+            <Label Content="정렬방식" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="30,68,0,0"/>
+            <ComboBox x:Name="SortMean" SelectedValue="{Binding MemberBoardViewModel.SortMean, Mode=TwoWay}" SelectedValuePath="Tag" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="108,68,0,0">
+                <ComboBoxItem Content="아이디" Tag="id"/>
+                <ComboBoxItem Content="이름" Tag="name"/>
+                <ComboBoxItem Content="이메일"  Tag="email"/>
+                <ComboBoxItem Content="가입날짜" Tag="join_date" IsSelected="True" />
+            </ComboBox>
+            <ComboBox x:Name="SortOrder" SelectedValue="{Binding MemberBoardViewModel.SortOrder, Mode=TwoWay}" SelectedValuePath="Tag" HorizontalAlignment="Left" VerticalAlignment="Top" Width="92" Margin="245,69,0,0">
+                <ComboBoxItem Content="오름순"  Tag="ASC" IsSelected="True"/>
+                <ComboBoxItem Content="내림순" Tag="DESC"  />
+            </ComboBox>
+
+            <DataGrid x:Name="MemberList" ItemsSource="{Binding MemberBoardViewModel.LoadList}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" HorizontalAlignment="Left" Height="222" VerticalAlignment="Top" Width="384" Margin="30,99,0,0" RenderTransformOrigin="0.508,0.255" SelectedItem="{Binding SelectedMember, Mode=TwoWay}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="아이디" Binding="{Binding Id}" />
+                    <DataGridTextColumn Header="이름" Binding="{Binding Name}" />
+                    <DataGridTextColumn Header="이메일" Binding="{Binding Email}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <StackPanel HorizontalAlignment="Left" Height="41" VerticalAlignment="Top" Width="360" Margin="28,326,-24,0" Orientation="Horizontal">
+                <Button x:Name="MemberListLeft" Command = "{Binding MemberBoardViewModel.PrevPageCommand}" Content="&lt;&lt;" Width="30" Height="20" VerticalAlignment="Center" Background="{x:Null}"/>
+
+                <ItemsControl ItemsSource = "{Binding MemberBoardViewModel.PageButtons}" x:Name="MemberListPage" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button x:Name="Ibutton" Content="{Binding PageNumber}"
+                        Command="{Binding Command}"
+                        CommandParameter="{Binding PageNumber}" 
+                        Margin="2" Width="30" Height="20"
+                        VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Button x:Name="MemberListRight" Command = "{Binding MemberBoardViewModel.NextPageCommand}" Content="&gt;&gt;" Width="30" Height="20" VerticalAlignment="Center" Background="{x:Null}"/>
+            </StackPanel>
+
+        </Grid>
+
+        <Grid Margin="465,13,403.2,31.6">
+
+        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5" Margin="10,5,0,0" Width="268" Height="323" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <StackPanel x:Name="MemberInfo" Margin="0.2,-0.8,0.2,-0.6">
+                <Image x:Name="Photo" Height="100" Width="100" Margin="0,10,0,0" Source="{Binding SelectedMemberThumbnail}"/>
+                
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Label Content="ID:" Width="65" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="IdText" TextWrapping="Wrap" Width="150"  VerticalAlignment="Center" Text="{Binding SelectedMember.Id}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Label Content="Password:" Width="65" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="PasswordText" TextWrapping="Wrap" Width="150" VerticalAlignment="Center" Text="{Binding SelectedMember.PassWord}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Label Content="Name:" Width="65" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="NameText" TextWrapping="Wrap" Width="150" VerticalAlignment="Center" Text="{Binding SelectedMember.Name}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Label Content="Email:" Width="65" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="EmailText" TextWrapping="Wrap" Width="150" VerticalAlignment="Center" Text="{Binding SelectedMember.Email}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Label Content="Join Date:" Width="65" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="JoinDateText" TextWrapping="Wrap" Width="150" VerticalAlignment="Center" Text="{Binding SelectedMember.JoinDate}"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Label Content="Account:" Width="65" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="AccoutText" TextWrapping="Wrap" Width="150" VerticalAlignment="Center" Text="{Binding SelectedMember.Account}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+                
+        </Grid>
+        
+        <Grid Margin="781,13,10.2,31.6">
+
+         <Label Content="작성글" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="159,10,0,0" FontSize="18"/>
+
+        <Label Content="정렬방식" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="19,46,0,0"/>
+            <ComboBox HorizontalAlignment="Left" SelectedValue="{Binding WrittenPostBoardViewModel.SortMean, Mode=TwoWay}" SelectedValuePath="Tag" VerticalAlignment="Top" Width="91" Margin="95,49,0,0" RenderTransformOrigin="1.072,0.509">
+            <ComboBoxItem Content="제목" Tag="title"/>
+            <ComboBoxItem Content="작성 일자" Tag="write_date" IsSelected="True"/>
+        </ComboBox>
+            <ComboBox HorizontalAlignment="Left" SelectedValue="{Binding WrittenPostBoardViewModel.SortOrder, Mode=TwoWay}" SelectedValuePath="Tag" VerticalAlignment="Top" Width="74" Margin="200,49,0,0">
+            <ComboBoxItem Content="오름순"  Tag="ASC" IsSelected="True"/>
+            <ComboBoxItem Content="내림순" Tag="DESC"  />
+        </ComboBox>
+            <Button Content="검색" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="283,52,0,0" Command="{Binding WrittenPostBoardViewModel.SearchCommand}" BorderBrush="#FF707070" Background="{x:Null}" RenderTransformOrigin="0.307,0.625"/>
+
+
+            <DataGrid  ItemsSource="{Binding WrittenPostBoardViewModel.LoadList}" HorizontalAlignment="Left" Height="222" VerticalAlignment="Top" Width="362" Margin="6,85,0,0" CanUserAddRows="False" AutoGenerateColumns="False" SelectionChanged="DataGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="부모글 번호" Binding="{Binding ParentNo}"/>
+                <DataGridTextColumn Header="작성 날짜" Binding="{Binding WriteDate}" />
+                <DataGridTextColumn Header="제목" Binding="{Binding Title}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+            <StackPanel HorizontalAlignment="Left" Height="41" VerticalAlignment="Top" Width="350" Margin="8,312,0,0" Orientation="Horizontal">
+                <Button x:Name="WrittenPostListLeft" Command = "{Binding WrittenPostBoardViewModel.PrevPageCommand}" Content="&lt;&lt;" Width="30" Height="20" VerticalAlignment="Center" Background="{x:Null}"/>
+
+                <ItemsControl ItemsSource = "{Binding WrittenPostBoardViewModel.PageButtons}" x:Name="MemberListPage1" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button x:Name="Ibutton" Content="{Binding PageNumber}"
+                            Command="{Binding DataContext.WrittenPostBoardViewModel.GoToPageCommand,RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                            CommandParameter="{Binding PageNumber}" 
+                            Margin="2" Width="30" Height="20"
+                            VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button x:Name="WrittenPostListRight" Command = "{Binding WrittenPostBoardViewModel.NextPageCommand}" Content="&gt;&gt;" Width="30" Height="20" VerticalAlignment="Center" Background="{x:Null}"/>
+            
+            </StackPanel>
+    
+        </Grid>
+
+    </Grid>
+</UserControl>

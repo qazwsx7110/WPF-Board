@@ -1,0 +1,49 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+bin/
+obj/
+Debug/
+Release/
+
+# Rider / ReSharper
+.idea/
+*.DotSettings.user
+
+# Windows thumbnail cache
+Thumbs.db
+ehthumbs.db
+
+# SQL Server / LocalDB files
+*.mdf
+*.ldf
+
+# NuGet packages
+*.nupkg
+packages/
+# Ignore NuGet configuration files if desired
+# *.nuget.props
+# *.nuget.targets
+
+# Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# IIS Express
+.IISExpress/
+*.vspscc
+
+# Node / npm
+node_modules/
+
+# Others
+*.log
+*.cache
+*.db
+*.bak
+*.old

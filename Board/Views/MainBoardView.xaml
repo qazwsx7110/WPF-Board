@@ -1,0 +1,120 @@
+﻿<UserControl x:Class="Board.Views.MainBoardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Board"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" Width="1159">
+
+    <Grid>
+
+        <Grid Margin="24,41,595.2,21.6">
+
+            <Label Content="게시판" HorizontalAlignment="Center"  Margin="238,0,232,348" FontSize="20"/>
+
+            <Label Content="검색어" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="72,44,0,0" RenderTransformOrigin="1.159,1.414"/>
+            <ComboBox x:Name="PostSearchOrder" SelectedValue="{Binding PostSearchOrder, Mode=TwoWay}" SelectedValuePath="Tag" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="134,47,0,0">
+                <ComboBoxItem Content="제목"  Tag="title" IsSelected="True"/>
+                <ComboBoxItem Content="내용" Tag="content"  />
+                <ComboBoxItem Content="제목+내용" Tag="titlecontent"  />
+                <ComboBoxItem Content="글쓴이" Tag="name"  />
+            </ComboBox>
+            <TextBox x:Name="PostSearchMean" Text="{Binding PostSearchMean, Mode=TwoWay}" HorizontalAlignment="Left" Height="23" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" Margin="267,47,0,0"/>
+            <Button x:Name="PostSearchButton" Content="검색" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="408,50,0,0" Command="{Binding PostSearchCommand}" Background="{x:Null}"/>
+
+            <Label Content="정렬방식" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="72,84,0,0" RenderTransformOrigin="0.601,0.352"/>
+            <ComboBox x:Name="PostSortMean" SelectedValue="{Binding PostSortMean, Mode=TwoWay}" SelectedValuePath="Tag" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="135,87,0,0">
+                <ComboBoxItem Content="글쓴이" Tag="name"/>
+                <ComboBoxItem Content="등록날짜" Tag="writedate" IsSelected="True" />
+            </ComboBox>
+            <ComboBox x:Name="PostSortOrder" SelectedValue="{Binding PostSortOrder, Mode=TwoWay}" SelectedValuePath="Tag" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="267,87,0,0" RenderTransformOrigin="-0.113,1.009">
+                <ComboBoxItem Content="오름순"  Tag="ASC" IsSelected="True"/>
+                <ComboBoxItem Content="내림순" Tag="DESC"  />
+            </ComboBox>
+
+            <TreeView ItemsSource="{Binding Posts}" HorizontalAlignment="Left" Height="178" Margin="62,140,0,0" VerticalAlignment="Top" Width="431" SelectedItemChanged="GoPost" Grid.ColumnSpan="2">
+                <TreeView.ItemTemplate>
+                    <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                        <TextBlock>
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{}{0} ({1}, {2:yyyy-MM-dd HH:mm})">
+                                    <Binding Path="Title"/>
+                                    <Binding Path="Name"/>
+                                    <Binding Path="WriteDate"/>
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </HierarchicalDataTemplate>
+                </TreeView.ItemTemplate>
+            </TreeView>
+
+            <Button Content="글쓰기" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="418,334,0,0" Command="{Binding DataContext.ChangeViewCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="WritePostBoard" Background="{x:Null}"/>
+
+        </Grid>
+
+        <Grid Margin="590,41,25.2,21.6">
+
+            <Label Content="공지사항" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="235,2,0,0" FontSize="20"/>
+
+            <Label Content="검색어" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="64,39,0,0" RenderTransformOrigin="0.629,0.82"/>
+            <ComboBox x:Name="NoticeSearchOrder" SelectedValue="{Binding NoticeViewModel.SearchOrder, Mode=TwoWay}" SelectedValuePath="Tag" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="137,39,0,0">
+                <ComboBoxItem Content="제목"  Tag="title" IsSelected="True"/>
+                <ComboBoxItem Content="내용" Tag="content"  />
+                <ComboBoxItem Content="제목+내용" Tag="titlecontent"  />
+                <ComboBoxItem Content="글쓴이" Tag="name"  />
+            </ComboBox>
+            <TextBox x:Name="NoticeSearchMean" Text="{Binding NoticeViewModel.SearchMean, Mode=TwoWay}" HorizontalAlignment="Left" Height="23" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" Margin="270,39,0,0"/>
+
+            <Button x:Name="NoticeSearchButton" Content="검색" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="406,42,0,0" Command="{Binding NoticeViewModel.SearchCommand}" Background="{x:Null}"/>
+
+            <Label Content="정렬방식" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="64,78,0,0"/>
+            <ComboBox x:Name="NoticeSortMean" SelectedValue="{Binding NoticeViewModel.SortMean, Mode=TwoWay}" SelectedValuePath="Tag" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="137,81,0,0">
+                <ComboBoxItem Content="제목" Tag="title"/>
+                <ComboBoxItem Content="글쓴이" Tag="name"/>
+                <ComboBoxItem Content="등록날짜" Tag="writedate" IsSelected="True" />
+            </ComboBox>
+            <ComboBox x:Name="NoticeSortOrder" SelectedValue="{Binding NoticeViewModel.SortOrder, Mode=TwoWay}" SelectedValuePath="Tag" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="270,81,0,0">
+                <ComboBoxItem Content="오름순"  Tag="ASC" IsSelected="True"/>
+                <ComboBoxItem Content="내림순" Tag="DESC"  />
+            </ComboBox>
+
+            <DataGrid x:Name="NoticeBoard" ItemsSource="{Binding NoticeViewModel.LoadList}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" HorizontalAlignment="Left" Height="185" VerticalAlignment="Top" Width="465" Margin="54,122,0,0" RenderTransformOrigin="0.508,0.255" SelectionChanged="NoticeBoard_SelectionChanged" >
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="글번호" Binding="{Binding NoticeNo}" Width="70"/>
+                    <DataGridTextColumn Header="제목" Binding="{Binding Title}" Width="150"/>
+                    <DataGridTextColumn Header="글쓴이" Binding="{Binding Writer}" Width="80"/>
+                    <DataGridTextColumn Header="작성날짜" Binding="{Binding WriteDate}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <StackPanel HorizontalAlignment="Left" Height="41" VerticalAlignment="Top" Width="298" Margin="54,324,0,0" Orientation="Horizontal">
+                <Button x:Name="NoticeBoardLeft" Command = "{Binding NoticeViewModel.PrevPageCommand}" Content="&lt;&lt;" Width="30" Height="20" VerticalAlignment="Center" Background="{x:Null}"/>
+
+                <ItemsControl ItemsSource = "{Binding NoticeViewModel.PageButtons}" x:Name="NoticeBoardPage" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button x:Name="Ibutton" Content="{Binding PageNumber}"
+                            Command="{Binding Command}"
+                            CommandParameter="{Binding PageNumber}" 
+                            Margin="2" Width="30" Height="20"
+                            VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Button x:Name="NoticeBoardRight" Command = "{Binding NoticeViewModel.NextPageCommand}" Content="&gt;&gt;" Width="30" Height="20" VerticalAlignment="Center" Background="{x:Null}"/>
+            </StackPanel>
+
+            <Button Content="글쓰기" HorizontalAlignment="Left" VerticalAlignment="Top" Width="75" Margin="444,334,0,0" Command="{Binding DataContext.ChangeViewCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="WriteNotice" Background="{x:Null}"/>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>
